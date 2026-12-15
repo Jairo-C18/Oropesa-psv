@@ -1179,6 +1179,14 @@ body[data-theme="light"] #miembros .member-social-link--tiktok {
 
 /* Las tarjetas con redes usan un div envolvente; conserva el borde ámbar
    de las tarjetas de miembros que no son la primera. */
+body:not([data-theme="light"]) #miembros .member-card--member {
+  border-color: #f59e0b;
+}
+
+body:not([data-theme="light"]) #miembros .member-card--member:hover {
+  border-color: #d97706;
+}
+
 body:not([data-theme="light"]) #miembros ul > li:not(:first-child) .member-card {
   border-color: #f59e0b;
 }

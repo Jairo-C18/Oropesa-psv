@@ -60,7 +60,7 @@ async function loadPage() {
     "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
     "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=",
   );
-  await loadScript("./frontend/js/app.js?v=fleet-smooth-3");
+  await loadScript("./frontend/js/app.js?v=members-leader-border-1");
 }
 
 loadPage().catch((error) => {

@@ -224,6 +224,11 @@ function renderMembers(members, ownerId) {
   const visibleMembers = members
     .filter((member) => Number(member?.id) !== Number(ownerId))
     .sort((first, second) => {
+      const firstIsLeader = Number(first?.id) === 242198 || first?.role_id === 139566;
+      const secondIsLeader = Number(second?.id) === 242198 || second?.role_id === 139566;
+      if (firstIsLeader !== secondIsLeader) {
+        return firstIsLeader ? -1 : 1;
+      }
       const firstName = String(first?.name || "").toLocaleLowerCase("es");
       const secondName = String(second?.name || "").toLocaleLowerCase("es");
       return firstName.localeCompare(secondName, "es");
@@ -238,8 +243,8 @@ function renderMembers(members, ownerId) {
 
     const card = document.createElement("div");
     card.className = isLeader
-      ? "member-card flex h-full items-center gap-3 rounded-2xl border border-red-500/50 bg-gradient-to-br from-red-500/15 to-[#111216] shadow-lg shadow-red-950/20 transition hover:border-red-400"
-      : "member-card flex h-full items-center gap-3 rounded-2xl border border-white/10 bg-[#111216] transition hover:border-red-500/40";
+      ? "member-card member-card--leader flex h-full items-center gap-3 rounded-2xl border border-red-500/50 bg-gradient-to-br from-red-500/15 to-[#111216] shadow-lg shadow-red-950/20 transition hover:border-red-400"
+      : "member-card member-card--member flex h-full items-center gap-3 rounded-2xl border border-white/10 bg-[#111216] transition hover:border-red-500/40";
 
     const profileUrl =
       typeof member.public_url === "string"
