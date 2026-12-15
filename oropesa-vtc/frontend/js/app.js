@@ -166,6 +166,144 @@ function updateCompany(company) {
   }
 }
 
+const MEMBER_SOCIAL_LINKS = {
+  242198: [
+    {
+      type: "tiktok",
+      url: "https://www.tiktok.com/@jovi_bat",
+      label: "TikTok",
+      handle: "@jovi_bat",
+    },
+  ],
+  280437: [
+    {
+      type: "instagram",
+      url: "https://www.instagram.com/exu_meli07/",
+      label: "Instagram",
+      handle: "@exu_meli07",
+    },
+    {
+      type: "tiktok",
+      url: "https://www.tiktok.com/@edx0711",
+      label: "TikTok",
+      handle: "@edx0711",
+    },
+  ],
+};
+
+function getMemberAvatar(member) {
+  const avatarUrl = getDriverAvatarUrl(member);
+  return avatarUrl || "https://cdn.truckyapp.com/public/users/default.png";
+}
+
+function createMemberSocialIcon(type) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", type === "tiktok" ? "0 0 448 512" : "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute(
+    "fill",
+    "currentColor",
+  );
+  path.setAttribute(
+    "d",
+    type === "tiktok"
+      ? "M448 209.9a210.1 210.1 0 0 1-122.8-39.3v178.7a162.6 162.6 0 1 1-140.1-161v89.9a74.6 74.6 0 1 0 52.2 71.2V0h88a121 121 0 0 0 1.9 22.2 122.2 122.2 0 0 0 46.1 80.2 121.4 121.4 0 0 0 67 20.1z"
+      : "M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm8.9 1.5a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+  );
+  svg.append(path);
+  return svg;
+}
+
+function renderMembers(members, ownerId) {
+  const list = document.getElementById("members-list");
+  if (!list || !Array.isArray(members)) {
+    return;
+  }
+
+  const visibleMembers = members
+    .filter((member) => Number(member?.id) !== Number(ownerId))
+    .sort((first, second) => {
+      const firstName = String(first?.name || "").toLocaleLowerCase("es");
+      const secondName = String(second?.name || "").toLocaleLowerCase("es");
+      return firstName.localeCompare(secondName, "es");
+    });
+
+  list.replaceChildren();
+  visibleMembers.forEach((member) => {
+    const memberId = Number(member.id);
+    const name = String(member.name || "Miembro");
+    const isLeader = member.role_id === 139566;
+    const item = document.createElement("li");
+
+    const card = document.createElement("div");
+    card.className = isLeader
+      ? "member-card flex h-full items-center gap-3 rounded-2xl border border-red-500/50 bg-gradient-to-br from-red-500/15 to-[#111216] shadow-lg shadow-red-950/20 transition hover:border-red-400"
+      : "member-card flex h-full items-center gap-3 rounded-2xl border border-white/10 bg-[#111216] transition hover:border-red-500/40";
+
+    const profileUrl =
+      typeof member.public_url === "string"
+        ? member.public_url
+        : `https://hub.truckyapp.com/user/${encodeURIComponent(member.id)}`;
+
+    const profile = document.createElement("a");
+    profile.className = "flex min-w-0 flex-1 items-center gap-4 p-5";
+    profile.href = profileUrl;
+    profile.target = "_blank";
+    profile.rel = "noopener noreferrer";
+
+    const avatar = document.createElement("img");
+    avatar.className = isLeader
+      ? "h-14 w-14 rounded-full border-2 border-red-500 object-cover"
+      : "h-14 w-14 rounded-full border border-white/10 object-cover";
+    avatar.src = getMemberAvatar(member);
+    avatar.alt = "";
+    avatar.loading = "lazy";
+    avatar.referrerPolicy = "no-referrer";
+
+    const text = document.createElement("span");
+    text.className = "min-w-0";
+    const nameElement = document.createElement("span");
+    nameElement.className = isLeader ? "block truncate font-extrabold text-white" : "block truncate font-bold text-white";
+    nameElement.textContent = name;
+    text.append(nameElement);
+
+    if (isLeader) {
+      const role = document.createElement("span");
+      role.className =
+        "mt-1 inline-flex rounded-full border border-red-400/50 bg-red-500/20 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-red-300";
+      role.textContent = "Líder";
+      text.append(role);
+    }
+
+    profile.append(avatar, text);
+    card.append(profile);
+
+    const socialLinks = MEMBER_SOCIAL_LINKS[memberId] || [];
+    if (socialLinks.length) {
+      const socials = document.createElement("div");
+      socials.className = "member-socials mr-4 flex shrink-0 items-center gap-1.5";
+      socials.setAttribute("aria-label", `Redes sociales de ${name}`);
+
+      socialLinks.forEach((social) => {
+        const link = document.createElement("a");
+        link.className = `member-social-link member-social-link--${social.type}`;
+        link.href = social.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", `${social.label} de ${name}`);
+        link.title = `${social.label}: ${social.handle}`;
+        link.append(createMemberSocialIcon(social.type));
+        socials.append(link);
+      });
+      card.append(socials);
+    }
+
+    item.append(card);
+    list.append(item);
+  });
+}
+
 function updateStatistics(stats) {
   const ets2 = stats?.ets2;
   if (!ets2) {
@@ -967,8 +1105,9 @@ async function loadVtcData() {
       fetchJson("", controller.signal),
       fetchJson(statsPath, controller.signal),
       fetchAllCompanyJobs(controller.signal),
+      fetchJson("/members?perPage=100", controller.signal),
     ]);
-    const [companyResult, statsResult, jobsResult] = results;
+    const [companyResult, statsResult, jobsResult, membersResult] = results;
     const failures = [];
 
     if (companyResult.status === "fulfilled") {
@@ -1000,6 +1139,18 @@ async function loadVtcData() {
       setText("stat-kilometers", "—");
       renderJobs([]);
       renderDriverRanking([], date);
+    }
+
+    if (membersResult.status === "fulfilled") {
+      if (Array.isArray(membersResult.value.data)) {
+        const ownerId =
+          companyResult.status === "fulfilled" ? companyResult.value.owner_id : undefined;
+        renderMembers(membersResult.value.data, ownerId);
+      } else {
+        failures.push("lista de miembros: formato no válido");
+      }
+    } else {
+      failures.push(`lista de miembros: ${getRequestError(membersResult)}`);
     }
 
     updateLastRefresh();
