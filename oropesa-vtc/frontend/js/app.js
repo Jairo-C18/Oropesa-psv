@@ -1323,8 +1323,6 @@ mobileMenu?.querySelectorAll("a").forEach((link) => {
 getElement("refresh-data")?.addEventListener("click", loadVtcData);
 loadVtcData();
 window.setInterval(loadVtcData, REFRESH_INTERVAL);
-loadLiveJobs();
-window.setInterval(loadLiveJobs, LIVE_REFRESH_INTERVAL);
 
 function initFleetGalleries() {
   const cards = [...document.querySelectorAll("[data-fleet-card]")];
@@ -1459,3 +1457,30 @@ function initSiteNotice() {
 
 initFleetGalleries();
 initSiteNotice();
+
+function initChristmasSnow() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const snow = document.createElement("div");
+  snow.className = "christmas-snow";
+  snow.setAttribute("aria-hidden", "true");
+
+  const flakes = document.createDocumentFragment();
+  for (let index = 0; index < 70; index += 1) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.style.setProperty("--snow-left", `${(Math.random() * 100).toFixed(2)}%`);
+    flake.style.setProperty("--snow-size", `${(2 + Math.random() * 5).toFixed(1)}px`);
+    flake.style.setProperty("--snow-opacity", (0.42 + Math.random() * 0.48).toFixed(2));
+    flake.style.setProperty("--snow-duration", `${(9 + Math.random() * 13).toFixed(2)}s`);
+    flake.style.setProperty("--snow-delay", `${(-Math.random() * 22).toFixed(2)}s`);
+    flake.style.setProperty("--snow-sway", `${(-45 + Math.random() * 90).toFixed(0)}px`);
+    flake.style.setProperty("--snow-blur", `${Math.random() > 0.78 ? 1 : 0}px`);
+    flakes.append(flake);
+  }
+
+  snow.append(flakes);
+  document.body.append(snow);
+}
+
+initChristmasSnow();

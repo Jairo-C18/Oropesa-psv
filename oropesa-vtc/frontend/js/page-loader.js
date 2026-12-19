@@ -6,7 +6,6 @@ const PAGE_PARTS = [
   "statistics",
   "ranking",
   "members",
-  "live-routes",
   "completed-routes",
   "fleet",
   "application",
@@ -56,11 +55,7 @@ async function loadPagePart(name) {
 
 async function loadPage() {
   await Promise.all(PAGE_PARTS.map(loadPagePart));
-  await loadScript(
-    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
-    "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=",
-  );
-  await loadScript("./frontend/js/app.js?v=members-leader-border-1");
+  await loadScript("./frontend/js/app.js?v=christmas-snow-1");
 }
 
 loadPage().catch((error) => {

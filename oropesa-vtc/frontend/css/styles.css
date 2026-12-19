@@ -2,6 +2,51 @@ html {
   scroll-behavior: smooth;
 }
 
+.christmas-snow {
+  position: fixed;
+  z-index: 190;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -2rem;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: rgb(255 255 255 / var(--snow-opacity));
+  box-shadow: 0 0 0.35rem rgb(255 255 255 / 35%);
+  filter: blur(var(--snow-blur));
+  animation: christmas-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+@keyframes christmas-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway), 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-sway) * -0.35), 110vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow {
+    display: none;
+  }
+}
+
+@media print {
+  .christmas-snow {
+    display: none;
+  }
+}
+
 .fleet-card {
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 10%);
