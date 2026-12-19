@@ -14,13 +14,14 @@ html {
   position: absolute;
   top: -2rem;
   left: var(--snow-left);
-  width: var(--snow-size);
-  height: var(--snow-size);
-  border-radius: 50%;
-  background: rgb(255 255 255 / var(--snow-opacity));
-  box-shadow: 0 0 0.35rem rgb(255 255 255 / 35%);
+  color: rgb(255 255 255 / var(--snow-opacity));
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif;
+  font-size: var(--snow-size);
+  line-height: 1;
+  text-shadow: 0 0 0.45rem rgb(255 255 255 / 45%);
   filter: blur(var(--snow-blur));
   animation: christmas-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  user-select: none;
 }
 
 @keyframes christmas-snow-fall {

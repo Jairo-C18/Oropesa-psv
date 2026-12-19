@@ -55,7 +55,7 @@ async function loadPagePart(name) {
 
 async function loadPage() {
   await Promise.all(PAGE_PARTS.map(loadPagePart));
-  await loadScript("./frontend/js/app.js?v=christmas-snow-1");
+  await loadScript("./frontend/js/app.js?v=christmas-snowflakes-2");
 }
 
 loadPage().catch((error) => {

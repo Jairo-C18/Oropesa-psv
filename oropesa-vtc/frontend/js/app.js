@@ -1466,11 +1466,13 @@ function initChristmasSnow() {
   snow.setAttribute("aria-hidden", "true");
 
   const flakes = document.createDocumentFragment();
+  const snowflakeShapes = ["❄︎", "❅︎", "❆︎"];
   for (let index = 0; index < 70; index += 1) {
     const flake = document.createElement("span");
     flake.className = "snowflake";
+    flake.textContent = snowflakeShapes[Math.floor(Math.random() * snowflakeShapes.length)];
     flake.style.setProperty("--snow-left", `${(Math.random() * 100).toFixed(2)}%`);
-    flake.style.setProperty("--snow-size", `${(2 + Math.random() * 5).toFixed(1)}px`);
+    flake.style.setProperty("--snow-size", `${(8 + Math.random() * 12).toFixed(1)}px`);
     flake.style.setProperty("--snow-opacity", (0.42 + Math.random() * 0.48).toFixed(2));
     flake.style.setProperty("--snow-duration", `${(9 + Math.random() * 13).toFixed(2)}s`);
     flake.style.setProperty("--snow-delay", `${(-Math.random() * 22).toFixed(2)}s`);
