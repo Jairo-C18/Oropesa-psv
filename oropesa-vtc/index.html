@@ -20,6 +20,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body class="text-zinc-100 antialiased selection:bg-red-600 selection:text-white" data-theme="dark">
+    <form name="application" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="application" />
+      <input type="hidden" name="_subject" value="Nueva postulación - Oropesa VTC" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="Nombre o nickname" />
+      <input type="text" name="Link de Steam o ID" />
+      <input type="text" name="Código de país" />
+      <input type="tel" name="WhatsApp" />
+      <input type="number" name="Edad" />
+      <input type="text" name="Empresas anteriores" />
+      <input type="text" name="Disponibilidad semanal" />
+      <input type="text" name="Sanciones o bans PSV" />
+      <input type="text" name="Acepta las reglas de PSV y Oropesa" />
+      <input type="text" name="Consentimiento de tratamiento de datos" />
+    </form>
     <div data-page-part="header"></div>
     <main>
       <div data-page-part="hero"></div>
@@ -53,6 +68,6 @@
     </div>
 
     <p id="page-load-error" role="alert" hidden></p>
-    <script src="./frontend/js/page-loader.js?v=social-responsive-2"></script>
+    <script src="./frontend/js/page-loader.js?v=application-netlify-1"></script>
   </body>
 </html>

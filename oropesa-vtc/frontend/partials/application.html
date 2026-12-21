@@ -8,9 +8,12 @@
       </p>
     </div>
 
-    <form id="application-form" class="rounded-2xl border border-white/10 bg-[#111216] p-5 shadow-xl shadow-black/10 sm:p-8">
+    <form id="application-form" name="application" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" class="rounded-2xl border border-white/10 bg-[#111216] p-5 shadow-xl shadow-black/10 sm:p-8">
+      <input type="hidden" name="form-name" value="application" />
       <input type="hidden" name="_subject" value="Nueva postulación - Oropesa VTC" />
-      <input type="hidden" name="_template" value="table" />
+      <p class="hidden">
+        <label>No completar este campo: <input name="bot-field" /></label>
+      </p>
       <div class="grid gap-5 sm:grid-cols-2">
         <div>
           <label class="mb-2 block text-sm font-bold text-zinc-200" for="application-name">Nombre o nickname <span class="text-red-400">*</span></label>
@@ -89,11 +92,11 @@
 
       <label class="mt-4 flex cursor-pointer items-start gap-3 text-sm leading-6 text-zinc-300">
         <input class="mt-1 h-4 w-4 shrink-0 accent-red-600" name="Consentimiento de tratamiento de datos" type="checkbox" value="Sí" required />
-        <span>Autorizo que los datos de esta postulación sean procesados por FormSubmit y enviados a Oropesa PSV para evaluar mi solicitud. <span class="text-red-400">*</span></span>
+        <span>Autorizo que los datos de esta postulación sean procesados por Netlify Forms y enviados a Oropesa PSV para evaluar mi solicitud. <span class="text-red-400">*</span></span>
       </label>
 
       <p class="mt-5 text-xs leading-5 text-zinc-500">
-        Al enviar, tus datos serán procesados por FormSubmit para entregar la postulación a Oropesa VTC. Se enviarán a toropesapsv@gmail.com.
+        Al enviar, tus datos se registrarán en Netlify Forms para que el equipo de Oropesa PSV pueda revisar tu postulación.
       </p>
       <p id="application-status" class="mt-4 text-sm" role="status" aria-live="polite"></p>
       <button id="application-submit" class="mt-5 w-full rounded-xl bg-gradient-to-r from-red-700 to-red-500 px-6 py-4 text-sm font-black uppercase tracking-wider text-white shadow-lg shadow-red-950/30 transition hover:from-red-600 hover:to-red-400 disabled:cursor-wait disabled:opacity-60" type="submit">

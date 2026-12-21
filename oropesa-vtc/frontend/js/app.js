@@ -1210,51 +1210,39 @@ getElement("application-form")?.addEventListener("submit", async (event) => {
   }
 
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch("https://formsubmit.co/ajax/toropesapsv@gmail.com", {
+    const submission = new URLSearchParams();
+    new FormData(form).forEach((value, key) => {
+      if (typeof value === "string") {
+        submission.append(key, value);
+      }
+    });
+
+    const response = await fetch("/", {
       method: "POST",
       signal: controller.signal,
       headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      body: submission.toString(),
     });
-    const responseText = await response.text();
-    let result;
-    try {
-      result = JSON.parse(responseText);
-    } catch {
-      throw new Error("El servicio de correo devolvió una respuesta no válida.");
-    }
     if (!response.ok) {
-      throw new Error(`El servicio de correo respondió con el estado ${response.status}.`);
-    }
-    if (
-      !result ||
-      typeof result !== "object" ||
-      (result.success !== true && result.success !== "true")
-    ) {
-      throw new Error(
-        result && typeof result.message === "string"
-          ? result.message
-          : "El servicio de correo no pudo aceptar la postulación.",
-      );
+      throw new Error(`Netlify Forms respondió con el estado ${response.status}.`);
     }
 
     form.reset();
     if (status) {
       status.className = "mt-4 text-sm font-semibold text-emerald-500";
       status.textContent =
-        "¡Postulación enviada! En breve, el lider te escribirá por whatsapp al número que enviaste.";
+        "¡Postulación recibida! El equipo de Oropesa revisará tus datos y se pondrá en contacto contigo.";
     }
   } catch (error) {
     if (status) {
       status.className = "mt-4 text-sm font-semibold text-red-400";
       status.textContent =
         error instanceof DOMException && error.name === "AbortError"
-          ? "No se pudo enviar la postulación: el servicio de correo superó el tiempo de espera."
+          ? "No pudimos confirmar la recepción a tiempo. Para evitar duplicados, consulta con el equipo antes de volver a enviarla."
           : error instanceof Error
           ? `No se pudo enviar la postulación: ${error.message}`
           : "No se pudo enviar la postulación. Inténtalo de nuevo más tarde.";

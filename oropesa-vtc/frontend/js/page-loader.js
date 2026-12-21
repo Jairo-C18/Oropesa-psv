@@ -55,7 +55,7 @@ async function loadPagePart(name) {
 
 async function loadPage() {
   await Promise.all(PAGE_PARTS.map(loadPagePart));
-  await loadScript("./frontend/js/app.js?v=christmas-snowflakes-2");
+  await loadScript("./frontend/js/app.js?v=application-netlify-1");
 }
 
 loadPage().catch((error) => {
